@@ -63,15 +63,20 @@ const int MAX_LED_MATRIX = 8;
 int index_led_matrix = 0;
 int t=0;
 uint8_t matrix_buffer[8] = {0xFF, 0x03, 0x01, 0xCC, 0xCC, 0x01, 0x03, 0xFF};
+
 uint16_t list_ENM[8] = {ENM0_Pin, ENM1_Pin, ENM2_Pin, ENM3_Pin,
 						ENM4_Pin, ENM5_Pin, ENM6_Pin, ENM7_Pin};
 void updateLEDMatrix(int index){
-	for(int i =0; i < MAX_LED_MATRIX; i++)
-		HAL_GPIO_WritePin(GPIOA, list_ENM[i], GPIO_PIN_SET);
-	HAL_GPIO_WritePin(GPIOA, list_ENM[index], GPIO_PIN_RESET);
-	for(int i =0; i < MAX_LED_MATRIX; ++i){
-			HAL_GPIO_WritePin(GPIOB, ROW0_Pin << i, (matrix_buffer[(index+t)%8] >> i) & 0x01);
-	}
+	for(int i = 0; i < MAX_LED_MATRIX; i++)
+	        HAL_GPIO_WritePin(GPIOA, list_ENM[i], GPIO_PIN_SET);
+
+	    // Bật cột đang quét
+	    HAL_GPIO_WritePin(GPIOA, list_ENM[index], GPIO_PIN_RESET);
+
+	    // Xuất dữ liệu hàng cho cột index
+	    for(int i = 0; i < MAX_LED_MATRIX; ++i){
+	        HAL_GPIO_WritePin(GPIOB, ROW0_Pin << i, (matrix_buffer[index] >> i) & 0x01);
+	    }
 }
 
 void display7SEG(int num) {
